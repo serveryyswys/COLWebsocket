@@ -27,7 +27,7 @@ curl http://127.0.0.1:8787/healthz
 
 ### Docker
 
-镜像发布在 Docker Hub：[`xclcyyswys/colwebsocket`](https://hub.docker.com/r/xclcyyswys/colwebsocket)，标签 `1.0.0`、`latest`。
+镜像发布在 Docker Hub：[`xclcyyswys/colwebsocket`](https://hub.docker.com/r/xclcyyswys/colwebsocket)，标签 `1.0.0`、`latest`；同时在 GHCR 发布：`ghcr.io/serveryyswys/colwebsocket:1.0.0`（`latest` 同）。
 
 ```bash
 docker pull xclcyyswys/colwebsocket:1.0.0
