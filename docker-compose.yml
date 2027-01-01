@@ -1,0 +1,22 @@
+services:
+  colwebsocket:
+    build: .
+    image: colwebsocket:1.0.0
+    container_name: colwebsocket
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      # 只绑本机，由 nginx / Caddy 反代并终结 TLS；直接对外时改成 8787:8787 并配置 TLS
+      - "127.0.0.1:8787:8787"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:' + (process.env.COL_PORT || 8787) + '/healthz').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

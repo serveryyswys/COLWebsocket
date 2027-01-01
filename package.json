@@ -1,0 +1,38 @@
+{
+  "name": "colwebsocket",
+  "version": "1.0.0",
+  "description": "CCH Open LightGroup Websocket — encrypted realtime gateway and WSS cluster for LightGroup",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "colws": "bin/colws.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node bin/colws.js start",
+    "test": "node --test",
+    "keygen": "node bin/colws.js keygen"
+  },
+  "keywords": [
+    "lightgroup",
+    "websocket",
+    "wss",
+    "cluster",
+    "realtime",
+    "cch"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/serveryyswys/COLWebsocket.git"
+  },
+  "homepage": "https://github.com/serveryyswys/COLWebsocket#readme",
+  "bugs": {
+    "url": "https://github.com/serveryyswys/COLWebsocket/issues"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
