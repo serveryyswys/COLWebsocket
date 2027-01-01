@@ -1,7 +1,7 @@
 services:
   colwebsocket:
     build: .
-    image: colwebsocket:1.0.0
+    image: xclcyyswys/colwebsocket:1.0.0
     container_name: colwebsocket
     restart: unless-stopped
     env_file:

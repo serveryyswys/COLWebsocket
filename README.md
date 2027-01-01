@@ -27,12 +27,14 @@ curl http://127.0.0.1:8787/healthz
 
 ### Docker
 
+镜像发布在 Docker Hub：[`xclcyyswys/colwebsocket`](https://hub.docker.com/r/xclcyyswys/colwebsocket)，标签 `1.0.0`、`latest`。
+
 ```bash
-docker build -t colwebsocket:1.0.0 .
-docker run -d --name colws --env-file .env -p 127.0.0.1:8787:8787 --restart unless-stopped colwebsocket:1.0.0
+docker pull xclcyyswys/colwebsocket:1.0.0
+docker run -d --name colws --env-file .env -p 127.0.0.1:8787:8787 --restart unless-stopped xclcyyswys/colwebsocket:1.0.0
 ```
 
-或者 `docker compose up -d --build`（`docker-compose.yml` 默认只绑定 `127.0.0.1:8787`，由同机反代对外）。镜像里不带 `.env`，所有配置都从环境变量读。
+或者 `docker compose up -d`（`docker-compose.yml` 默认只绑定 `127.0.0.1:8787`，由同机反代对外）；也可以 `docker build -t xclcyyswys/colwebsocket:1.0.0 .` 本地构建。镜像里不带 `.env`，所有配置都从环境变量读。
 
 ## 配置（环境变量）
 
